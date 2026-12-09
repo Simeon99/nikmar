@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
-/* Tokeni iz HANDOFF.md, tačka 4 */
+/* Tokeni: nova paleta vlasnika (bela i maslinasta pozadina), umesto palete iz
+   HANDOFF.md tačka 4. Sitan tekst ima nijanse podešene za kontrast 4.5:1 (DECISIONS.md). */
 @theme {
-  --color-graphite: #1c1d20;
-  --color-paper: #f4f2ee;
-  --color-mist: #afb6d0;
-  --color-stone: #8a8f99;
-  --color-ink-muted: #5e626b;
-  --color-signal: #190c9c;
+  --color-olive: #2c3124; /* tekst na svetlom, tamne sekcije (bilo: graphite) */
+  --color-paper: #f4f2ee; /* pozadina */
+  --color-gold: #a8874f; /* akcenat na svetlom: linije, izbor, veliki tekst (3:1) */
+  --color-gold-ink: #83693e; /* zlatni sitan tekst, linkovi i hover dugmeta na svetlom (4.6:1) */
+  --color-gold-light: #c9a96e; /* akcenat na maslinastoj (bilo: mist) */
+  --color-sage: #979b8d; /* sporedni tekst na maslinastoj (paleta #8F9384, posvetljeno za 4.5:1) */
+  --color-muted: #6b6f61; /* sitan sporedni tekst na svetlom (paleta #6F7465, potamnjeno za 4.5:1) */
   --color-line: #d9d6cf;
   --color-line-soft: #ddd9d2;
   --color-placeholder: #e6e3dc;
@@ -30,7 +32,7 @@ html {
 body {
   margin: 0;
   background: var(--color-paper);
-  color: var(--color-graphite);
+  color: var(--color-olive);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -41,11 +43,11 @@ body {
     text-decoration: none;
   }
   a:hover {
-    color: var(--color-signal);
+    color: var(--color-gold-ink);
   }
   a:focus-visible,
   button:focus-visible {
-    outline: 1px solid var(--color-signal);
+    outline: 1px solid var(--color-gold-ink);
     outline-offset: 4px;
   }
 }
@@ -186,6 +188,66 @@ a.nk7-val:hover::after {
   }
   .nk7-val::after {
     transition: none;
+  }
+}
+
+/* Meni (do 1000 px): maska odozgo, linkovi ulaze jedan za drugim, pa kontakt i dugme */
+.nk-menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.6s var(--ease-mask),
+    visibility 0s linear 0.6s;
+}
+.nk-menu[data-open="true"] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path 0.6s var(--ease-mask),
+    visibility 0s;
+}
+.nk-menu-item {
+  transform: translateY(105%);
+  transition: transform 0.35s var(--ease-mask);
+}
+.nk-menu[data-open="true"] .nk-menu-item {
+  transform: translateY(0);
+  transition: transform 0.8s var(--ease-enter) calc(0.25s + var(--i, 0) * 0.06s);
+}
+.nk-menu-foot {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-mask);
+}
+.nk-menu[data-open="true"] .nk-menu-foot {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s ease 0.5s,
+    transform 0.7s var(--ease-enter) 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nk-menu,
+  .nk-menu[data-open="true"] {
+    clip-path: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .nk-menu {
+    opacity: 0;
+  }
+  .nk-menu[data-open="true"] {
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0s;
+  }
+  .nk-menu-item,
+  .nk-menu[data-open="true"] .nk-menu-item,
+  .nk-menu-foot,
+  .nk-menu[data-open="true"] .nk-menu-foot {
+    transform: none;
+    transition: none;
+    opacity: 1;
   }
 }
 

@@ -63,9 +63,9 @@ export default function UnderConstruction({ construction, free, total, ranges }:
     return {
       label,
       current,
-      fill: done ? "#1C1D20" : current ? "#190C9C" : "transparent",
-      stroke: done ? "#1C1D20" : current ? "#190C9C" : "#8A8F99",
-      color: i > cur ? "#5E626B" : current ? "#190C9C" : "#1C1D20",
+      fill: done ? "#2C3124" : current ? "#A8874F" : "transparent",
+      stroke: done ? "#2C3124" : current ? "#A8874F" : "#979B8D",
+      color: i > cur ? "#6B6F61" : current ? "#83693E" : "#2C3124",
       weight: current ? 600 : 500,
     };
   });
@@ -74,12 +74,12 @@ export default function UnderConstruction({ construction, free, total, ranges }:
     <section
       id="u-izgradnji"
       aria-label="Šta je sada u izgradnji"
-      className="flex flex-col gap-[120px] bg-paper px-6 py-24 text-graphite md:gap-[200px] md:px-20 md:py-40"
+      className="flex flex-col gap-[120px] bg-paper px-6 py-24 text-olive md:gap-[200px] md:px-20 md:py-40"
     >
       {/* 1. Objekat 2: tekst i render */}
       <div ref={renderRef} className="flex flex-col gap-8 md:grid md:grid-cols-12 md:items-center md:gap-x-6 md:gap-y-0">
         <div className="md:col-span-4">
-          <span className="nk-label block text-ink-muted">U izgradnji · Vrnjačka Banja</span>
+          <span className="nk-label block text-muted">U izgradnji · Vrnjačka Banja</span>
           <h2 className={`${H2} mt-6`}>
             Zgrada koja <span className="font-semibold">raste.</span>
           </h2>
@@ -88,7 +88,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
           </p>
         </div>
         <figure
-          className="nk5-mask relative m-0 -mx-6 aspect-[16/10] overflow-hidden bg-graphite max-md:order-first md:col-span-8 md:col-start-5 md:mx-0"
+          className="nk5-mask relative m-0 -mx-6 aspect-[16/10] overflow-hidden bg-olive max-md:order-first md:col-span-8 md:col-start-5 md:mx-0"
           style={{
             clipPath: renderIn ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
             opacity: renderIn ? 1 : 0,
@@ -108,20 +108,20 @@ export default function UnderConstruction({ construction, free, total, ranges }:
       {/* 2. Vremenska linija: desktop sticky kroz jedan ekran, mobilni uspravna bez pina */}
       <div ref={tlRef} className="relative md:h-[200vh]">
         <div className="md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center">
-          <span className="nk-label block text-ink-muted">Objekat 2 · Stanje radova</span>
+          <span className="nk-label block text-muted">Objekat 2 · Stanje radova</span>
           <p className="mt-6 mb-0 max-w-[36ch] text-[20px] leading-[1.5]">{construction.statusText}</p>
 
           {/* Desktop */}
           <div className="mt-[72px] max-md:hidden">
             <div className="relative h-[10px]">
               <div className="absolute inset-x-0 top-1 h-0.5 bg-line-soft" />
-              <div data-line-x className="absolute inset-x-0 top-1 h-0.5 origin-left scale-x-0 bg-graphite" />
+              <div data-line-x className="absolute inset-x-0 top-1 h-0.5 origin-left scale-x-0 bg-olive" />
               <div className="absolute inset-0 grid grid-cols-6">
                 {phases.map((f) => (
                   <div key={f.label} className="relative flex justify-center">
                     <span className="relative h-[10px] w-[10px]">
                       {f.current && (
-                        <span aria-hidden="true" className="nk5-ring absolute -inset-1.5 rounded-full border border-signal" />
+                        <span aria-hidden="true" className="nk5-ring absolute -inset-1.5 rounded-full border border-gold" />
                       )}
                       <span
                         className="absolute inset-0 rounded-full"
@@ -144,13 +144,13 @@ export default function UnderConstruction({ construction, free, total, ranges }:
                 </li>
               ))}
             </ol>
-            <div className="mt-12 flex justify-end text-[13px] text-ink-muted">Stanje na dan {construction.statusDate}</div>
+            <div className="mt-12 flex justify-end text-[13px] text-muted">Stanje na dan {construction.statusDate}</div>
           </div>
 
           {/* Mobilni */}
           <div className="relative mt-12 pl-9 md:hidden">
             <div className="absolute top-1.5 bottom-1.5 left-1 w-0.5 bg-line-soft" />
-            <div data-line-y className="absolute top-1.5 bottom-1.5 left-1 w-0.5 origin-top scale-y-0 bg-graphite" />
+            <div data-line-y className="absolute top-1.5 bottom-1.5 left-1 w-0.5 origin-top scale-y-0 bg-olive" />
             <ol className="m-0 list-none p-0">
               {phases.map((f) => (
                 <li
@@ -167,7 +167,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
                 </li>
               ))}
             </ol>
-            <div className="mt-6 text-[13px] text-ink-muted">Stanje na dan {construction.statusDate}</div>
+            <div className="mt-6 text-[13px] text-muted">Stanje na dan {construction.statusDate}</div>
           </div>
         </div>
       </div>
@@ -180,7 +180,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
         <div className="mt-[72px] grid grid-cols-1 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-0">
           {ranges.map((r) => (
             <div key={r.label} className="flex flex-col gap-4">
-              <span className="nk-label text-ink-muted">{r.label}</span>
+              <span className="nk-label text-muted">{r.label}</span>
               <span>
                 <span className="text-[48px] leading-[1.1] font-extralight tracking-[-0.02em]">{r.text}</span>{" "}
                 <span className="text-[24px] font-light">m²</span>
@@ -193,7 +193,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
         </p>
         <a
           href="#stanovi"
-          className="mt-8 inline-flex h-[52px] items-center rounded-[2px] border border-signal bg-signal px-7 text-[15px] font-medium text-paper transition-[background-color,border-color] duration-300 ease-[ease] hover:border-graphite hover:bg-graphite hover:text-paper max-md:w-full max-md:justify-center md:self-start"
+          className="mt-8 inline-flex h-[52px] items-center rounded-[2px] border border-olive bg-olive px-7 text-[15px] font-medium text-paper transition-[background-color,border-color] duration-300 ease-[ease] hover:border-gold-ink hover:bg-gold-ink hover:text-paper max-md:w-full max-md:justify-center md:self-start"
         >
           Pogledajte slobodne stanove
         </a>
@@ -202,12 +202,12 @@ export default function UnderConstruction({ construction, free, total, ranges }:
       {/* 4. Objekat 1 */}
       <div className="flex flex-col gap-8 md:grid md:grid-cols-12 md:items-center md:gap-x-6 md:gap-y-0">
         <div className="md:col-span-4">
-          <span className="nk-label block text-ink-muted">Objekat 1 · Druga faza</span>
+          <span className="nk-label block text-muted">Objekat 1 · Druga faza</span>
           <h2 className={`${H2} mt-6`}>
             Druga zgrada tek <span className="font-semibold">počinje.</span>
           </h2>
           <p className="mt-8 mb-0 max-w-[36ch] text-[20px] leading-[1.5]">
-            Isti tipovi stanova, preslikan raspored. Radovi kreću u novembru 2026, a stanovi se već biraju iz kataloga.
+            Isti tipovi stanova, preslikan raspored. Radovi su počeli u novembru 2026, a stanovi se već biraju.
           </p>
         </div>
         <div ref={drawRef} className="max-md:order-first max-md:max-w-[420px] md:col-span-7 md:col-start-6">
@@ -217,7 +217,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
             role="img"
             aria-label="Linijski crtež fasade Objekta 1: prizemlje, dva sprata i povučeni sprat sa pergolom."
             fill="none"
-            stroke="#1C1D20"
+            stroke="#2C3124"
             strokeWidth={1.5}
             className="block"
           >
@@ -243,7 +243,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
 
       {/* 5. U blizini: mesta ulaze jedno po jedno (0.1s) */}
       <div ref={placesRef} className="flex flex-col">
-        <span className="nk-label block text-ink-muted">U blizini</span>
+        <span className="nk-label block text-muted">U blizini</span>
         <h2 className={`${H2} mt-6`}>
           Banja na <span className="font-semibold">dohvat.</span>
         </h2>
@@ -260,7 +260,7 @@ export default function UnderConstruction({ construction, free, total, ranges }:
             >
               <span>{name}</span>
               {i < PLACES.length - 1 && (
-                <span aria-hidden="true" className="text-stone max-md:hidden">
+                <span aria-hidden="true" className="text-sage max-md:hidden">
                   ·
                 </span>
               )}

@@ -6,6 +6,9 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+// Telefon: kad se traka adrese sakrije ili pojavi, ne preračunavaj sve usred skrola (seckanje)
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 export { gsap, ScrollTrigger, useGSAP };
 
 /** Isti prelom kao u dizajnu: mobilni je do 768 px. */

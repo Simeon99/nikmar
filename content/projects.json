@@ -10,11 +10,11 @@
     "statusLabel": "Završeno",
     "apartments": 16,
     "commercial": null,
-    "image": "/images/zgrada-jesen-foto.webp",
-    "imageFit": "cover",
-    "isRender": false,
-    "imageAlt": "Završena stambena zgrada sa terasama i pergolom na vrhu, jesenje svetlo",
-    "_note": "Dodela slike projektu NIJE potvrđena."
+    "image": "/images/heroja-sa-kosara-objekat-2-render.webp",
+    "imageFit": "contain",
+    "isRender": true,
+    "imageAlt": "Vizuelizacija stambene zgrade sa pergolom na vrhu, Olimpijska 56V u Vrnjačkoj Banji",
+    "_note": "Slika zamenjena sa Objektom 2 na zahtev korisnika (DECISIONS.md). Ime fajla rendera je ostalo staro."
   },
   {
     "number": "02",
@@ -61,10 +61,10 @@
     "statusLabel": "U izgradnji",
     "apartments": 26,
     "commercial": null,
-    "image": "/images/heroja-sa-kosara-objekat-2-render.webp",
-    "imageFit": "contain",
+    "image": "/images/zgrada-jesen-foto.webp",
+    "imageFit": "cover",
     "isRender": true,
-    "imageAlt": "Vizuelizacija stambene zgrade u ulici Heroja sa Košara u Vrnjačkoj Banji"
+    "imageAlt": "Vizuelizacija stambene zgrade u ulici Heroja sa Košara u Vrnjačkoj Banji, sa terasama i pergolom na vrhu"
   },
   {
     "number": "05",

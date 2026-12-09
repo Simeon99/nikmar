@@ -23,7 +23,7 @@ const FLOOR_PATHS = [
   "M150 140V80H490V140 M100 140V122H150 M490 122H540V140 M130 70H510V62H130Z M190 92H240V136H190Z M300 92H350V136H300Z M400 92H450V136H400Z M190 70V62 M250 70V62 M310 70V62 M370 70V62 M430 70V62",
 ];
 
-const HATCH = "repeating-linear-gradient(45deg, rgba(138,143,153,0.55) 0 1px, transparent 1px 8px)";
+const HATCH = "repeating-linear-gradient(45deg, rgba(151,155,141,0.55) 0 1px, transparent 1px 8px)";
 const FOCUS = "focus-visible:outline-[1.5px] focus-visible:outline-offset-[3px]";
 
 const freeOf = (f: Floor) => f.units.filter((u) => u.status === "available").length;
@@ -36,7 +36,7 @@ const defaultFloor = (b: BuildingWithFloors) =>
 function ping(el?: HTMLElement) {
   if (!el || window.matchMedia(REDUCED).matches) return;
   el.animate(
-    [{ boxShadow: "0 0 0 0 rgba(25,12,156,0.45)" }, { boxShadow: "0 0 0 12px rgba(25,12,156,0)" }],
+    [{ boxShadow: "0 0 0 0 rgba(168,135,79,0.5)" }, { boxShadow: "0 0 0 12px rgba(168,135,79,0)" }],
     { duration: 600, easing: "cubic-bezier(0.16,1,0.3,1)" }
   );
 }
@@ -48,7 +48,7 @@ function ListTitle({ text, drawn, className = "" }: { text: string; drawn: boole
       {text}
       <span
         aria-hidden="true"
-        className="mt-3 block h-0.5 w-12 origin-left bg-signal"
+        className="mt-3 block h-0.5 w-12 origin-left bg-gold"
         style={{
           transform: drawn ? "scaleX(1)" : "scaleX(0)",
           transition: drawn ? "transform .6s cubic-bezier(0.65,0,0.35,1) .1s" : "none",
@@ -151,13 +151,13 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
   }, [fSel]);
 
   return (
-    <section id="stanovi" aria-label="Pronađite svoj stan" className="bg-paper px-6 pb-24 text-graphite md:px-20 md:pb-40">
-      <div aria-hidden="true" className="h-px bg-stone" />
+    <section id="stanovi" aria-label="Pronađite svoj stan" className="bg-paper px-6 pb-24 text-olive md:px-20 md:pb-40">
+      <div aria-hidden="true" className="h-px bg-sage" />
 
       <div className="mt-10 flex flex-col gap-10 md:mt-40 md:grid md:grid-cols-12 md:items-start md:gap-x-6 md:gap-y-0">
         {/* Levo: naslov i izbor zgrade */}
         <div className="flex flex-col md:col-span-4">
-          <span className="nk-label text-ink-muted">Pronađite svoj stan</span>
+          <span className="nk-label text-muted">Pronađite svoj stan</span>
           <h2 className="mt-6 mb-0 text-[clamp(40px,5vw,80px)] leading-[1.05] font-extralight tracking-[-0.02em]">
             Zgrada. Sprat. <span className="font-semibold">Stan.</span>
           </h2>
@@ -181,13 +181,13 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
                     })
                   }
                   className={`flex min-h-16 cursor-pointer flex-col gap-1 border-0 border-b-2 bg-transparent py-3.5 text-left [font:inherit] text-inherit ${FOCUS} ${
-                    sel ? "border-signal" : "border-line"
+                    sel ? "border-gold" : "border-line"
                   }`}
                 >
                   <span className="text-[17px]" style={{ fontWeight: sel ? 600 : 400 }}>
                     {b.name}
                   </span>
-                  <span className="text-[14px] text-ink-muted">{countText(n)}</span>
+                  <span className="text-[14px] text-muted">{countText(n)}</span>
                 </button>
               );
             })}
@@ -198,11 +198,11 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
         <div className="flex flex-col gap-6 max-md:gap-4 md:col-span-7 md:col-start-6">
           <MobileStep n={2} text="Sprat" active={step === 2} />
           <div className="flex gap-[14px] text-[12px] font-medium tracking-[0.3em] uppercase max-md:hidden">
-            <span className="text-ink-muted">1 Zgrada</span>
-            <span aria-hidden="true" className="text-stone">·</span>
-            <span className={step === 2 ? "text-graphite" : "text-ink-muted"}>2 Sprat</span>
-            <span aria-hidden="true" className="text-stone">·</span>
-            <span className={step === 3 ? "text-graphite" : "text-ink-muted"}>3 Stan</span>
+            <span className="text-muted">1 Zgrada</span>
+            <span aria-hidden="true" className="text-sage">·</span>
+            <span className={step === 2 ? "text-olive" : "text-muted"}>2 Sprat</span>
+            <span aria-hidden="true" className="text-sage">·</span>
+            <span className={step === 3 ? "text-olive" : "text-muted"}>3 Stan</span>
           </div>
 
           <div ref={drawRef} className="relative">
@@ -212,7 +212,7 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
               role="img"
               aria-label="Linijski crtež zgrade po spratovima, sa označenim dostupnim stanovima."
               fill="none"
-              stroke="#1C1D20"
+              stroke="#2C3124"
               strokeWidth={1.5}
               className="block"
             >
@@ -258,8 +258,8 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
                         top: z.y,
                         width: z.w,
                         height: z.h,
-                        border: `1.5px solid ${on ? (sold ? "#8A8F99" : "#190C9C") : "transparent"}`,
-                        background: sold ? HATCH : on ? "rgba(25,12,156,0.1)" : "transparent",
+                        border: `1.5px solid ${on ? (sold ? "#979B8D" : "#A8874F") : "transparent"}`,
+                        background: sold ? HATCH : on ? "rgba(168,135,79,0.14)" : "transparent",
                       }}
                     />
                     <span
@@ -268,7 +268,7 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
                       style={{
                         left: "calc(84.4% + 20px)",
                         top: z.labelY,
-                        color: sold ? "#5E626B" : sel ? "#190C9C" : "#1C1D20",
+                        color: sold ? "#6B6F61" : sel ? "#83693E" : "#2C3124",
                         opacity: on || sold ? 1 : 0,
                       }}
                     >
@@ -298,9 +298,9 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
                     onClick={(e) => goFloor(i, e.currentTarget)}
                     className={`flex min-h-14 cursor-pointer flex-col items-start justify-center gap-0.5 rounded-[2px] px-3 py-2 text-left [font:inherit] transition-[background,border-color] duration-[250ms] ease-[ease] ${FOCUS}`}
                     style={{
-                      border: `1.5px solid ${sel ? (sold ? "#8A8F99" : "#190C9C") : "#D9D6CF"}`,
-                      background: sold ? HATCH : sel ? "rgba(25,12,156,0.1)" : "transparent",
-                      color: sold ? "#5E626B" : sel ? "#190C9C" : "#1C1D20",
+                      border: `1.5px solid ${sel ? (sold ? "#979B8D" : "#A8874F") : "#D9D6CF"}`,
+                      background: sold ? HATCH : sel ? "rgba(168,135,79,0.14)" : "transparent",
+                      color: sold ? "#6B6F61" : sel ? "#83693E" : "#2C3124",
                     }}
                   >
                     <span className="text-[15px] font-semibold">{f.name}</span>
@@ -321,7 +321,7 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
           >
             <div className="overflow-hidden">
               <div ref={titleDesk} className="pb-4">
-                <ListTitle text={`${B.name} · ${fl.name}`} drawn={rowsVisible} className="nk-label text-ink-muted" />
+                <ListTitle text={`${B.name} · ${fl.name}`} drawn={rowsVisible} className="nk-label text-muted" />
               </div>
               {soldOut && (
                 <div className="flex items-center justify-between gap-6 border-t border-line py-8">
@@ -348,7 +348,7 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
           <a href="/stanovi" className="border-b border-current pb-1">
             Svi stanovi →
           </a>
-          <a href="/kontakt" className="border-b border-current pb-1 text-signal">
+          <a href="/kontakt" className="border-b border-current pb-1 text-gold-ink">
             Zakažite razgovor
           </a>
         </div>
@@ -357,7 +357,7 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
       {/* Mobilni, korak 3: stanovi izabranog sprata */}
       <div className="mt-10 md:hidden">
         <MobileStep n={3} text="Stan" active={step === 3} />
-        {!fl && <p className="m-0 mt-3 text-[15px] leading-[1.5] text-ink-muted">Izaberite sprat na crtežu ili ispod njega.</p>}
+        {!fl && <p className="m-0 mt-3 text-[15px] leading-[1.5] text-muted">Izaberite sprat na crtežu ili ispod njega.</p>}
         {fl && (
           <div
             className="nk6-listwrap mt-3 grid transition-[grid-template-rows] duration-[400ms] ease-mask"
@@ -387,7 +387,7 @@ export default function FindApartment({ buildings }: { buildings: BuildingWithFl
         )}
         <div className="mt-10 flex flex-col gap-5 text-[15px] font-medium">
           <a href="/stanovi">Svi stanovi →</a>
-          <a href="/kontakt" className="text-signal">
+          <a href="/kontakt" className="text-gold-ink">
             Zakažite razgovor
           </a>
         </div>
@@ -413,20 +413,20 @@ function UnitRow({
     <>
       <span className="text-[18px] font-semibold">{u.label}</span>
       <span className="text-[16px]">{u.struct}</span>
-      {showOrient && <span className="text-[16px] text-ink-muted">{u.orient}</span>}
+      {showOrient && <span className="text-[16px] text-muted">{u.orient}</span>}
       <span className="flex items-center gap-2.5 text-[12px] font-medium tracking-[0.2em] uppercase">
         <span
           aria-hidden="true"
           className="h-2 w-2 rounded-full"
           style={{
-            background: u.available ? "#190C9C" : "#8A8F99",
-            border: `1.5px solid ${u.available ? "#190C9C" : "#8A8F99"}`,
+            background: u.available ? "#A8874F" : "#979B8D",
+            border: `1.5px solid ${u.available ? "#A8874F" : "#979B8D"}`,
           }}
         />
         {u.available ? "Dostupan" : "Prodat"}
       </span>
       <span className="text-[14px]">{u.available ? u.price : ""}</span>
-      <span className="justify-self-end text-[14px] font-medium whitespace-nowrap text-signal">
+      <span className="justify-self-end text-[14px] font-medium whitespace-nowrap text-gold-ink">
         {u.available ? "Pogledajte stan ↗" : ""}
       </span>
     </>
@@ -443,7 +443,7 @@ function UnitRow({
       }}
     >
       {u.available ? (
-        <a href={u.href} className={`${rowClass} ${FOCUS} hover:text-graphite`} style={{ gridTemplateColumns: cols }}>
+        <a href={u.href} className={`${rowClass} ${FOCUS} hover:text-olive`} style={{ gridTemplateColumns: cols }}>
           {content}
         </a>
       ) : (
@@ -461,7 +461,7 @@ function MobileStep({ n, text, active, className = "" }: { n: number; text: stri
   return (
     <span
       aria-current={active ? "step" : undefined}
-      className={`text-[12px] font-medium tracking-[0.3em] uppercase md:hidden ${active ? "text-graphite" : "text-ink-muted"} ${className}`}
+      className={`text-[12px] font-medium tracking-[0.3em] uppercase md:hidden ${active ? "text-olive" : "text-muted"} ${className}`}
     >
       {n} {text}
     </span>
@@ -478,7 +478,7 @@ function MobileUnit({ u, i, rowsIn }: { u: Row; i: number; rowsIn: boolean }) {
           <span
             aria-hidden="true"
             className="h-2 w-2 rounded-full"
-            style={{ background: u.available ? "#190C9C" : "#8A8F99", border: `1.5px solid ${u.available ? "#190C9C" : "#8A8F99"}` }}
+            style={{ background: u.available ? "#A8874F" : "#979B8D", border: `1.5px solid ${u.available ? "#A8874F" : "#979B8D"}` }}
           />
           {u.available ? "Dostupan" : "Prodat"}
         </span>
@@ -487,7 +487,7 @@ function MobileUnit({ u, i, rowsIn }: { u: Row; i: number; rowsIn: boolean }) {
       {u.available && (
         <div className="mt-2 flex justify-between text-[14px]">
           <span>{u.price}</span>
-          <span className="font-medium text-signal">Pogledajte stan ↗</span>
+          <span className="font-medium text-gold-ink">Pogledajte stan ↗</span>
         </div>
       )}
     </>
@@ -502,7 +502,7 @@ function MobileUnit({ u, i, rowsIn }: { u: Row; i: number; rowsIn: boolean }) {
       }}
     >
       {u.available ? (
-        <a href={u.href} className={`block py-3.5 hover:text-graphite ${FOCUS}`}>
+        <a href={u.href} className={`block py-3.5 hover:text-olive ${FOCUS}`}>
           {body}
         </a>
       ) : (
@@ -520,7 +520,7 @@ function FloorArrow({ label, d, onClick }: { label: string; d: string; onClick: 
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`flex h-11 w-11 cursor-pointer items-center justify-center border border-graphite bg-transparent text-inherit ${FOCUS}`}
+      className={`flex h-11 w-11 cursor-pointer items-center justify-center border border-olive bg-transparent text-inherit ${FOCUS}`}
     >
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
         <path d={d} />

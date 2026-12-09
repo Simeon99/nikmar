@@ -18,7 +18,7 @@ const TAKTS = [
 const stepFor = (rel: number, h: number) =>
   rel < -0.3 * h ? 0 : rel >= 3.5 * h ? 6 : Math.min(5, Math.floor(Math.max(0, rel) / (0.7 * h)) + 1);
 
-const DRAW = "#AFB6D0"; // mist dok se crta
+const DRAW = "#C9A96E"; // gold-light dok se crta
 const DONE = "#F4F2EE"; // paper posle crtanja
 
 export default function HowWeBuild() {
@@ -86,17 +86,23 @@ export default function HowWeBuild() {
       stroke: on ? DONE : DRAW,
       strokeDasharray: 1,
       strokeDashoffset: on ? 0 : 1,
-      transition: `stroke-dashoffset ${dur}s cubic-bezier(0.65,0,0.35,1), stroke .5s ease ${dur}s`,
+      // Unazad se sloj briše brzo, da ne ostaje preko ranijeg takta
+      transition: on
+        ? `stroke-dashoffset ${dur}s cubic-bezier(0.65,0,0.35,1), stroke .5s ease ${dur}s`
+        : "stroke-dashoffset .4s cubic-bezier(0.65,0,0.35,1), stroke .2s ease",
     };
   };
   const late = step >= 5;
+  // Takt 5 ulazi sa zakašnjenjem (dizajn), a izlazi odmah i kratko
+  const fade = (dur: number, delay: number) =>
+    late ? `opacity ${dur}s ease ${delay}s` : "opacity .25s ease";
 
   return (
     <section
       ref={rootRef}
       id="kako-gradimo"
       aria-label="Kako gradimo"
-      className="relative h-svh min-h-[560px] overflow-hidden bg-graphite px-6 pt-14 pb-4 text-paper md:h-screen md:min-h-[640px] md:px-20 md:pt-24 md:pb-[72px]"
+      className="relative h-svh min-h-[560px] overflow-hidden bg-olive px-6 pt-14 pb-4 text-paper md:h-screen md:min-h-[640px] md:px-20 md:pt-24 md:pb-[72px]"
     >
       {/* Mobilni: tekst gore, presek u sredini, koraci dole. Desktop: 12 kolona (dizajn). */}
       <div className="flex h-full flex-col md:grid md:grid-cols-12 md:gap-x-6">
@@ -117,7 +123,7 @@ export default function HowWeBuild() {
                     transition: "opacity .6s ease, transform .6s cubic-bezier(0.16,1,0.3,1)",
                   }}
                 >
-                  <span className="nk-label block text-stone">{k.label}</span>
+                  <span className="nk-label block text-sage">{k.label}</span>
                   <h2
                     className="mt-4 mb-0 leading-[1.05] font-extralight tracking-[-0.02em] md:mt-6"
                     style={{ fontSize: n === 5 ? "clamp(32px, 3.6vw, 56px)" : "clamp(40px, 5vw, 80px)" }}
@@ -142,13 +148,13 @@ export default function HowWeBuild() {
                   type="button"
                   onClick={() => goTo(i + 1)}
                   aria-current={step === i + 1 ? "step" : undefined}
-                  className="min-h-11 cursor-pointer border-0 bg-transparent p-0 tracking-[inherit] uppercase transition-colors duration-[400ms] ease-[ease] [font:inherit] hover:text-mist focus-visible:outline-mist"
-                  style={{ color: step === i + 1 ? "#F4F2EE" : "#8A8F99" }}
+                  className="min-h-11 cursor-pointer border-0 bg-transparent p-0 tracking-[inherit] uppercase transition-colors duration-[400ms] ease-[ease] [font:inherit] hover:text-gold-light focus-visible:outline-gold-light"
+                  style={{ color: step === i + 1 ? "#F4F2EE" : "#979B8D" }}
                 >
                   {k.layer}
                 </button>
                 {i < TAKTS.length - 1 && (
-                  <span aria-hidden="true" className="text-stone">
+                  <span aria-hidden="true" className="text-sage">
                     ·
                   </span>
                 )}
@@ -161,10 +167,10 @@ export default function HowWeBuild() {
         <div className="relative flex min-h-0 items-center max-md:order-2 max-md:my-2 max-md:flex-1 md:col-span-6 md:col-start-7">
           <div
             className="absolute inset-x-0 top-0 flex items-baseline gap-3 md:gap-4"
-            style={{ opacity: late ? 1 : 0, transition: "opacity .8s ease .6s" }}
+            style={{ opacity: late ? 1 : 0, transition: fade(0.8, 0.6) }}
           >
             <span className="text-[72px] leading-[0.9] font-extralight tracking-[-0.05em] md:text-[160px]">11,5</span>
-            <span className="text-[12px] font-medium tracking-[0.3em] text-stone uppercase">Meseci</span>
+            <span className="text-[12px] font-medium tracking-[0.3em] text-sage uppercase">Meseci</span>
           </div>
 
           <svg
@@ -177,7 +183,7 @@ export default function HowWeBuild() {
             strokeLinecap="square"
             className="block h-full w-full overflow-visible md:h-auto"
           >
-            <g className="nk-dim" style={{ opacity: late ? 0.2 : 1, transition: "opacity .8s ease" }}>
+            <g className="nk-dim" style={{ opacity: late ? 0.2 : 1, transition: late ? "opacity .8s ease" : "opacity .4s ease" }}>
               <g className={`nk-l nk-l14`} style={layer(1, 1)}>
                 <path pathLength={1} d="M260 120H380V520H260Z" />
                 <path pathLength={1} strokeWidth={1} d="M276 520L260 504M292 520L260 488M308 520L260 472M324 520L260 456M340 520L260 440M356 520L260 424M372 520L260 408M380 512L260 392M380 496L260 376M380 480L260 360M380 464L260 344M380 448L260 328M380 432L260 312M380 416L260 296M380 400L260 280M380 384L260 264M380 368L260 248M380 352L260 232M380 336L260 216M380 320L260 200M380 304L260 184M380 288L260 168M380 272L260 152M380 256L260 136M380 240L260 120M380 224L276 120M380 208L292 120M380 192L308 120M380 176L324 120M380 160L340 120M380 144L356 120M380 128L372 120" />
@@ -215,7 +221,7 @@ export default function HowWeBuild() {
               <g
                 key={t.cls}
                 className={t.cls}
-                style={{ opacity: late ? 1 : 0, transition: "opacity .6s ease 1.2s" }}
+                style={{ opacity: late ? 1 : 0, transition: fade(0.6, 1.2) }}
                 fill="#F4F2EE"
                 stroke="none"
                 fontFamily="var(--font-manrope), sans-serif"
@@ -224,9 +230,9 @@ export default function HowWeBuild() {
                 letterSpacing={t.spacing}
               >
                 <text x={112} y={t.y1}>12. 11. 2022.</text>
-                <text x={112} y={t.y2} fill="#8A8F99">POČETAK RADOVA</text>
+                <text x={112} y={t.y2} fill="#979B8D">POČETAK RADOVA</text>
                 <text x={648} y={t.y1} textAnchor="end">30. 10. 2023.</text>
-                <text x={648} y={t.y2} textAnchor="end" fill="#8A8F99">USELJENJE</text>
+                <text x={648} y={t.y2} textAnchor="end" fill="#979B8D">USELJENJE</text>
               </g>
             ))}
           </svg>

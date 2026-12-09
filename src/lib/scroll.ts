@@ -10,6 +10,17 @@ export function setLenis(instance: Lenis | null) {
   lenis = instance;
 }
 
+/** Zaključava skrol stranice (npr. dok je meni otvoren). */
+export function lockScroll() {
+  lenis?.stop();
+  document.documentElement.style.overflow = "hidden";
+}
+
+export function unlockScroll() {
+  document.documentElement.style.overflow = "";
+  lenis?.start();
+}
+
 /** Skrol do zadate pozicije: preko Lenis-a ako radi, inače nativno. */
 export function scrollToY(y: number) {
   if (lenis) {

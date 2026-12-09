@@ -4,11 +4,12 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import { gsap, ScrollTrigger, useGSAP, DESKTOP, REDUCED } from "@/lib/gsap";
-import heroRender from "../../../public/images/heroja-sa-kosara-objekat-2-render.webp";
+// Zgrada Heroja sa Košara, Objekat 2 (DECISIONS.md, Hero)
+import heroRender from "../../../public/images/heroja-sa-kosara-hero-cutout.png";
 import styles from "./Hero.module.css";
 
-/** Pin traje 1900 px skrola, širenje okvira 900 px (HomeHeroPrototype). */
-const PIN = 1900;
+/** Pin traje dok kartica ne nestane (1500 px; prototip 1900), širenje okvira 900 px (HomeHeroPrototype). */
+const PIN = 1500;
 const GROW = 900;
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -45,8 +46,6 @@ export default function Hero({ cardText }: { cardText: string }) {
 
         // t: skrol u px od vrha pina; r: otkrivanje okvira na učitavanju (0 do 1)
         const s = { t: 0, r: reduce ? 1 : 0 };
-        const IW = heroRender.width;
-        const IH = heroRender.height;
 
         const render = () => {
           const W = stage.clientWidth;
@@ -70,12 +69,10 @@ export default function Hero({ cardText }: { cardText: string }) {
           const my = (fh * (1 - s.r)) / 2;
           frame.style.clipPath = `inset(${top + my}px ${right + mx}px ${my}px ${left + mx}px)`;
 
-          // Slika: object-fit contain u polju 4% / 12% / 92% / 88% okvira, poravnata dole.
-          // Polje je u rasporedu uvek preko celog ekrana; trenutni okvir se dobija skaliranjem.
-          const fitFull = Math.min((0.92 * W) / IW, (0.88 * H) / IH);
-          const fitNow = Math.min((0.92 * fw) / IW, (0.88 * fh) / IH);
+          // Slika popunjava okvir (object-fit cover, zahtev korisnika). U rasporedu je preko
+          // celog ekrana; skalira se od dna tako da uvek pokriva trenutni okvir.
           const dx = left + fw / 2 - W / 2;
-          const scale = (fitNow / fitFull) * lerp(1, 1.04);
+          const scale = Math.max(fw / W, fh / H) * lerp(1, 1.04);
           img.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0) scale(${scale.toFixed(4)})`;
 
           overlay.style.opacity = e.toFixed(3);
@@ -156,17 +153,17 @@ export default function Hero({ cardText }: { cardText: string }) {
         aria-label="Uvod"
         className="px-6 pt-16 md:absolute md:inset-x-0 md:top-[76px] md:px-20"
       >
-        <span className="nk-label block text-ink-muted">Kruševac · Vrnjačka Banja</span>
+        <span className="nk-label block text-muted">Kruševac · Vrnjačka Banja</span>
         <h1 className="mt-6 mb-0 text-[clamp(48px,13vw,56px)] leading-[1.05] font-extralight tracking-[-0.02em] md:text-[clamp(56px,8vw,128px)]">
           <span className="nk-line">
             <span>
-              Prostor za <span className="font-semibold">život.</span>
+              Prostor za <span className="font-semibold text-gold">život.</span>
             </span>
           </span>
         </h1>
         <div className="mt-9 grid grid-cols-1 gap-x-6 md:grid-cols-12">
           <div className="flex flex-col gap-10 md:col-span-4">
-            <p className="m-0 max-w-[36ch] text-[20px] leading-[1.5] font-normal text-graphite/80">
+            <p className="m-0 max-w-[36ch] text-[20px] leading-[1.5] font-normal text-olive/80">
               Gradimo stambene zgrade u Kruševcu i Vrnjačkoj Banji. Pet adresa do sada.
             </p>
             <a href="/kontakt" className="nk-ul self-start text-[15px] font-medium max-md:hidden">
@@ -174,7 +171,7 @@ export default function Hero({ cardText }: { cardText: string }) {
             </a>
             <a
               href="/kontakt"
-              className="flex h-[52px] items-center justify-center rounded-[2px] border border-signal bg-signal text-[15px] font-medium text-paper transition-[background-color,border-color] duration-300 ease-[ease] hover:border-graphite hover:bg-graphite hover:text-paper md:hidden"
+              className="flex h-[52px] items-center justify-center rounded-[2px] border border-olive bg-olive text-[15px] font-medium text-paper transition-[background-color,border-color] duration-300 ease-[ease] hover:border-gold-ink hover:bg-gold-ink hover:text-paper md:hidden"
             >
               Zakažite razgovor
             </a>
@@ -184,16 +181,16 @@ export default function Hero({ cardText }: { cardText: string }) {
 
       <figure
         ref={frameRef}
-        className={`${styles.frame} relative z-[1] m-0 mt-10 h-[300px] overflow-hidden bg-graphite md:absolute md:inset-0 md:mt-0 md:h-auto`}
+        className={`${styles.frame} relative z-[1] m-0 mt-10 h-[300px] overflow-hidden bg-olive md:absolute md:inset-0 md:mt-0 md:h-auto`}
       >
         <Image
           ref={imgRef}
           src={heroRender}
-          alt="Vizuelizacija stambene zgrade u ulici Heroja sa Košara u Vrnjačkoj Banji, prizemlje, dva sprata i povučeni sprat."
-          sizes="92vw"
+          alt="Vizuelizacija stambene zgrade u ulici Heroja sa Košara u Vrnjačkoj Banji, sa terasama i pergolom na vrhu."
+          sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          className="absolute top-[12%] left-[4%] block h-[88%] w-[92%] origin-bottom object-contain object-bottom"
+          className="absolute inset-0 block h-full w-full origin-bottom object-cover object-[center_40%]"
         />
         <div
           ref={overlayRef}
@@ -201,7 +198,7 @@ export default function Hero({ cardText }: { cardText: string }) {
           className="absolute inset-0 opacity-0"
           style={{
             background:
-              "linear-gradient(0deg, rgba(28,29,32,0.75) 0%, rgba(28,29,32,0) 55%), linear-gradient(90deg, rgba(28,29,32,0.55) 0%, rgba(28,29,32,0) 55%), rgba(28,29,32,0.3)",
+              "linear-gradient(0deg, rgba(44,49,36,0.75) 0%, rgba(44,49,36,0) 55%), linear-gradient(90deg, rgba(44,49,36,0.55) 0%, rgba(44,49,36,0) 55%), rgba(44,49,36,0.3)",
           }}
         />
         <figcaption
@@ -217,15 +214,15 @@ export default function Hero({ cardText }: { cardText: string }) {
         aria-label="Izdvojeni projekat: Heroja sa Košara, Objekat 2"
         className={`${styles.card} relative z-[2] flex flex-col gap-[14px] px-6 pt-8 pb-12 md:absolute md:bottom-20 md:left-20 md:max-w-[440px] md:p-0 md:text-paper`}
       >
-        <span aria-hidden="true" className="h-px w-12 bg-graphite md:bg-paper" />
-        <span className="nk-label text-ink-muted md:text-paper">U izgradnji · Vrnjačka Banja</span>
+        <span aria-hidden="true" className="h-px w-12 bg-olive md:bg-paper" />
+        <span className="nk-label text-muted md:text-paper">U izgradnji · Vrnjačka Banja</span>
         <h2 className="m-0 text-[36px] leading-[1.1] font-light md:text-[40px] md:tracking-[-0.01em]">
           Heroja sa <span className="font-semibold">Košara</span>
         </h2>
         <p className="m-0 text-[16px] leading-[1.6] md:text-paper/88">{cardText}</p>
         <a
           href="#u-izgradnji"
-          className="nk-ul mt-2 self-start text-[15px] font-medium md:mt-[10px] md:hover:text-mist md:focus-visible:outline-mist"
+          className="nk-ul mt-2 self-start text-[15px] font-medium md:mt-[10px] md:hover:text-gold-light md:focus-visible:outline-gold-light"
         >
           Istražite projekat ↗
         </a>
