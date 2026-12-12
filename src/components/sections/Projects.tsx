@@ -183,7 +183,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
                     aria-hidden="true"
                     className="nk-ul nk-ul-group col-start-2 row-start-1 mb-1.5 self-end text-[15px] font-medium whitespace-nowrap group-hover:text-gold-ink"
                   >
-                    Istražite ↗
+                    Istražite {"↗\uFE0E"}
                   </span>
                 </div>
               </article>

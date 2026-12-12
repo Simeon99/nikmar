@@ -224,7 +224,7 @@ export default function Hero({ cardText }: { cardText: string }) {
           href="#u-izgradnji"
           className="nk-ul mt-2 self-start text-[15px] font-medium md:mt-[10px] md:hover:text-gold-light md:focus-visible:outline-gold-light"
         >
-          Istražite projekat ↗
+          Istražite projekat {"↗\uFE0E"}
         </a>
       </section>
     </div>

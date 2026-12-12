@@ -427,7 +427,7 @@ function UnitRow({
       </span>
       <span className="text-[14px]">{u.available ? u.price : ""}</span>
       <span className="justify-self-end text-[14px] font-medium whitespace-nowrap text-gold-ink">
-        {u.available ? "Pogledajte stan ↗" : ""}
+        {u.available ? "Pogledajte stan ↗\uFE0E" : ""}
       </span>
     </>
   );
@@ -487,7 +487,7 @@ function MobileUnit({ u, i, rowsIn }: { u: Row; i: number; rowsIn: boolean }) {
       {u.available && (
         <div className="mt-2 flex justify-between text-[14px]">
           <span>{u.price}</span>
-          <span className="font-medium text-gold-ink">Pogledajte stan ↗</span>
+          <span className="font-medium text-gold-ink">Pogledajte stan {"↗\uFE0E"}</span>
         </div>
       )}
     </>

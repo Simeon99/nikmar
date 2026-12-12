@@ -165,3 +165,7 @@ Vlasnik je zamenio paletu iz HANDOFF tačka 4 novom (bela i maslinasta pozadina)
 - Stranice Kontakt i Stanovi ne postoje: privremeno `/kontakt` i `/stanovi`.
 - Crteži su skice, ne nacrti.
 - SVG logo: kad stigne, zameniti PNG.
+
+## Strelice na telefonu
+
+- **„↗“ ima nevidljiv znak U+FE0E posle sebe** (korisnik prijavio da se na telefonu prikazuje kao emodži, 12. 12. 2026). iOS i deo Android telefona strelicu ↗ podrazumevano crtaju kao emodži; U+FE0E traži običan, tekstualni izgled, isti kao na desktopu. U kodu: `{"↗︎"}` (Hero, Projekti, Pronađite svoj stan). Strelica „→“ nije emodži znak i nije menjana.
